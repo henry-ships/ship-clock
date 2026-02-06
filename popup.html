@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .header .tagline {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    
+    .counter {
+      text-align: center;
+      padding: 24px 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+      margin-bottom: 16px;
+    }
+    
+    .counter .days {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    
+    .counter .days.green { color: #10B981; }
+    .counter .days.yellow { color: #F59E0B; }
+    .counter .days.orange { color: #F97316; }
+    .counter .days.red { color: #EF4444; }
+    .counter .days.gray { color: #6B7280; }
+    
+    .counter .label {
+      font-size: 14px;
+      color: #94A3B8;
+    }
+    
+    .streaks {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .streak-box {
+      flex: 1;
+      background: #1E293B;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    
+    .streak-box .value {
+      font-size: 24px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    
+    .streak-box .label {
+      font-size: 11px;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .ship-form {
+      margin-bottom: 16px;
+    }
+    
+    .ship-form input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background: #1E293B;
+      color: #F8FAFC;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    
+    .ship-form input::placeholder {
+      color: #64748B;
+    }
+    
+    .ship-form input:focus {
+      outline: none;
+      border-color: #10B981;
+    }
+    
+    .ship-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    
+    .ship-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    
+    .ship-btn:active {
+      transform: translateY(0);
+    }
+    
+    .ship-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .recent-ships {
+      border-top: 1px solid #334155;
+      padding-top: 16px;
+    }
+    
+    .recent-ships h3 {
+      font-size: 12px;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    
+    .ship-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #1E293B;
+    }
+    
+    .ship-item:last-child {
+      border-bottom: none;
+    }
+    
+    .ship-item .name {
+      font-size: 13px;
+      color: #E2E8F0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .ship-item .date {
+      font-size: 11px;
+      color: #64748B;
+      margin-left: 8px;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      color: #64748B;
+      font-size: 13px;
+    }
+    
+    .motivational {
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      font-style: italic;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🚀 Ship Clock</h1>
+    <div class="tagline">Days since you last shipped</div>
+  </div>
+  
+  <div class="counter">
+    <div class="days gray" id="dayCount">?</div>
+    <div class="label" id="dayLabel">days without shipping</div>
+  </div>
+  
+  <div class="streaks">
+    <div class="streak-box">
+      <div class="value" id="totalShips">0</div>
+      <div class="label">Total Ships</div>
+    </div>
+    <div class="streak-box">
+      <div class="value" id="longestStreak">0</div>
+      <div class="label">Best Streak</div>
+    </div>
+  </div>
+  
+  <div class="ship-form">
+    <input type="text" id="shipInput" placeholder="What did you ship?" maxlength="100">
+    <button class="ship-btn" id="shipBtn">🚢 I Shipped!</button>
+  </div>
+  
+  <div class="recent-ships">
+    <h3>Recent Ships</h3>
+    <div id="shipList">
+      <div class="empty-state">No ships yet. What are you waiting for?</div>
+    </div>
+  </div>
+  
+  <div class="motivational" id="motivational"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

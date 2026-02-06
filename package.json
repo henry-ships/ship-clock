@@ -1,0 +1,17 @@
+{
+  "name": "ship-clock",
+  "version": "1.0.0",
+  "description": "",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "canvas": "^3.2.1",
+    "puppeteer": "^24.36.1"
+  }
+}
